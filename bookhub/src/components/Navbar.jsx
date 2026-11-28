@@ -1,27 +1,31 @@
 import Button from "./Button";
-function Navbar(){
-  return(
-    <div className="navbar-main">
-      <img src="./src/assets/nav-logo.png" alt="BookHub logo" />
-      <h2>BookHub</h2>
-      <nav className="nav">
-        
-        <a href="">Home</a>
-        <a href="">Categories</a>
-        <a href="">About</a>
-      </nav>
-      
-      <div>
-        <input type="text"  placeholder="search book" />
-      </div>
-      <div>
-        <Button 
-        text="Add Book"
-        
-        />
-        </div>
-    </div>
+import navLogo from "../assets/nav-logo.png";
 
+function Navbar() {
+  return (
+    <header className="navbar-main">
+      <div className="navbar-brand">
+        <img src={navLogo} alt="BookHub logo" />
+        <h2>BookHub</h2>
+      </div>
+
+      <nav className="nav">
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div className="navbar-actions">
+        <input
+          type="text"
+          className="search-input"
+          placeholder="Search books..."
+          aria-label="Search books"
+        />
+        <Button text="Add Book" />
+      </div>
+    </header>
   );
 }
-export default Navbar
+
+export default Navbar;
