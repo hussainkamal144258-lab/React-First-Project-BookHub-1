@@ -89,18 +89,17 @@ body {
   align-items: center;
 }
 
-.search-icon {
-  position: absolute;
-  left: 0.85rem;
-  font-size: 0.85rem;
-  color: #64748b;
-  pointer-events: none;
+.search-icon img {
+  width: 16px;
+  height: 16px;
+  display: block;
+  
 }
 
 .search-input {
-  padding: 0.58rem 0.9rem 0.58rem 2.25rem;
+  padding: 0.58rem 0.9rem;
   border: 1px solid #cbd5e1;
-  border-radius: 999px;
+  border-radius: 6px;
   background-color: #ffffff;
   font-size: 0.9rem;
   color: #0f172a;
@@ -300,7 +299,6 @@ body {
   color: #64748b;
   margin-bottom: 0.65rem;
 }
-
  
 .book-category-pill {
   align-self: flex-start;
@@ -363,7 +361,6 @@ body {
   font-size: 1rem;
   padding: 2rem 0;
 }
-
  
 .site-footer {
   background-color: #ffffff;

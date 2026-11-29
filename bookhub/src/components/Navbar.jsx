@@ -22,18 +22,18 @@ function Navbar({ searchQuery, onSearchChange, onAddClick }) {
       </div>
 
       <div className="navbar-actions">
-        <div className="search-box">
-          <span className="search-icon" aria-hidden="true">
-            🔍
-          </span>
+  <div className="search-box">
+    <span className="search-icon" aria-hidden="true">
+      <img src="./src/assets/icons8-search.svg" alt="Search icon" />
+    </span>
           <input
-            type="text"
-            className="search-input"
-            placeholder="Search books..."
-            aria-label="Search books"
-            value={searchQuery || ""}
-            onChange={(e) => onSearchChange && onSearchChange(e.target.value)}
-          />
+  type="text"
+  className="search-input"
+  placeholder="Search books..."
+  aria-label="Search books"
+  value={searchQuery || ""}
+  onChange={(e) => onSearchChange && onSearchChange(e.target.value)}
+/>
         </div>
 
         <Button text="Add Book" icon="+" onClick={onAddClick} />
