@@ -10,6 +10,8 @@ export const BOOKS_DATA = [
     title: "Clean Code",
     author: "Robert C. Martin",
     category: "Programming",
+    rating: 4.8,
+    reviews: 124,
     cover: cleanCodeImg,
   },
   {
@@ -17,6 +19,8 @@ export const BOOKS_DATA = [
     title: "Atomic Habits",
     author: "James Clear",
     category: "Self Help",
+    rating: 4.8,
+    reviews: 98,
     cover: atomicHabitsImg,
   },
   {
@@ -24,6 +28,8 @@ export const BOOKS_DATA = [
     title: "The Martian",
     author: "Andy Weir",
     category: "Science Fiction",
+    rating: 4.7,
+    reviews: 156,
     cover: theMartianImg,
   },
   {
@@ -31,6 +37,8 @@ export const BOOKS_DATA = [
     title: "Dune",
     author: "Frank Herbert",
     category: "Fantasy",
+    rating: 4.6,
+    reviews: 210,
     cover: duneImg,
   },
   {
@@ -38,6 +46,8 @@ export const BOOKS_DATA = [
     title: "The 5 AM Club",
     author: "Robin Sharma",
     category: "Productivity",
+    rating: 4.5,
+    reviews: 87,
     cover: fiveAmClubImg,
   },
 ];
