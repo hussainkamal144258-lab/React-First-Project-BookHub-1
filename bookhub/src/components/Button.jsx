@@ -1,9 +1,8 @@
-
-function Button({ text, onClick }) {
+function Button({ text, onClick, className = "" }) {
   return (
     <button
       type="button"
-      className="btn"
+      className={`btn-primary ${className}`}
       onClick={onClick}
     >
       {text}
