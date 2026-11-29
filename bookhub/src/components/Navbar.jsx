@@ -1,7 +1,7 @@
 import Button from "./Button";
 import navLogo from "../assets/nav-logo.png";
 
-function Navbar({ searchQuery, onSearchChange }) {
+function Navbar({ searchQuery, onSearchChange, onAddClick }) {
   return (
     <header className="navbar-main">
       <div className="navbar-left">
@@ -11,7 +11,9 @@ function Navbar({ searchQuery, onSearchChange }) {
         </div>
 
         <nav className="nav">
-          <a href="#home" className="active">Home</a>
+          <a href="#home" className="active">
+            Home
+          </a>
           <a href="#categories">Categories</a>
           <a href="#about">About</a>
         </nav>
@@ -25,7 +27,7 @@ function Navbar({ searchQuery, onSearchChange }) {
           value={searchQuery || ""}
           onChange={(e) => onSearchChange && onSearchChange(e.target.value)}
         />
-        <Button text="Add Book" />
+        <Button text="Add Book" onClick={onAddClick} />
       </div>
     </header>
   );
