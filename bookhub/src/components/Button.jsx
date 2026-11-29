@@ -1,11 +1,12 @@
-function Button({ text, onClick, className = "" }) {
+function Button({ text, icon = null, onClick, className = "", type = "button" }) {
   return (
     <button
-      type="button"
+      type={type}
       className={`btn-primary ${className}`}
       onClick={onClick}
     >
-      {text}
+      {icon && <span className="btn-icon">{icon}</span>}
+      <span>{text}</span>
     </button>
   );
 }
