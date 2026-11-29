@@ -1,53 +1,29 @@
+import { useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import BookCard from "./components/BookCard";
-
-const BOOKS_DATA = [
-  {
-    id: 1,
-    title: "Clean Code",
-    author: "Robert C. Martin",
-    category: "Programming",
-    cover: "./src/assets/clean_code_cover.png",
-  },
-  {
-    id: 2,
-    title: "Atomic Habits",
-    author: "James Clear",
-    category: "Self Help",
-    cover: "./src/assets/atomic_habits_cover.png",
-  },
-  {
-    id: 3,
-    title: "The Martian",
-    author: "Andy Weir",
-    category: "Science Fiction",
-    cover: "./src/assets/the_martian_cover.png",
-  },
-  {
-    id: 4,
-    title: "Dune",
-    author: "Frank Herbert",
-    category: "Fantasy",
-    cover: "./src/assets/dune_cover.png",
-  },
-  {
-    id: 5,
-    title: "The 5 AM Club",
-    author: "Robin Sharma",
-    category: "Productivity",
-    cover: "./src/assets/the_5am_club_cover.png",
-  },
-];
+import { BOOKS_DATA } from "./data/books";
+import heroImg from "./assets/hero-logo.png";
 
 function App() {
+  const [searchQuery, setSearchQuery] = useState("");
+
   const handleExplore = () => {
     document.getElementById("featured")?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const filteredBooks = BOOKS_DATA.filter((book) => {
+    const q = searchQuery.toLowerCase().trim();
+    return (
+      book.title.toLowerCase().includes(q) ||
+      book.author.toLowerCase().includes(q) ||
+      book.category.toLowerCase().includes(q)
+    );
+  });
+
   return (
     <div className="app-container">
-      <Navbar />
+      <Navbar searchQuery={searchQuery} onSearchChange={setSearchQuery} />
 
       <main className="main-content">
         <Hero
@@ -56,23 +32,32 @@ function App() {
           description="Read. Learn. Grow."
           buttonText="Browse Books"
           onExplore={handleExplore}
-          image=" ./src/assets/hero-logo.png"
+          image={heroImg}
         />
 
         <section className="featured-section" id="featured">
           <h2>Featured Books</h2>
-          <div className="books-grid">
-            {BOOKS_DATA.map((book) => (
-              <BookCard
-                key={book.id}
-                title={book.title}
-                author={book.author}
-                category={book.category}
-                cover={book.cover}
-                onViewDetails={() => console.log(`Viewing details for ${book.title}`)}
-              />
-            ))}
-          </div>
+
+          {filteredBooks.length > 0 ? (
+            <div className="books-grid">
+              {filteredBooks.map((book) => (
+                <BookCard
+                  key={book.id}
+                  title={book.title}
+                  author={book.author}
+                  category={book.category}
+                  cover={book.cover}
+                  onViewDetails={() =>
+                    console.log(`Viewing details for ${book.title}`)
+                  }
+                />
+              ))}
+            </div>
+          ) : (
+            <p className="no-results">
+              No books found matching &ldquo;{searchQuery}&rdquo;.
+            </p>
+          )}
         </section>
       </main>
     </div>
