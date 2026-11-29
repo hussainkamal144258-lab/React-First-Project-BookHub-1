@@ -1,26 +1,29 @@
 import Button from "./Button";
 import navLogo from "../assets/nav-logo.png";
 
-function Navbar() {
+function Navbar({ searchQuery, onSearchChange }) {
   return (
     <header className="navbar-main">
-      <div className="navbar-brand">
-        <img src={navLogo} alt="BookHub logo" />
-        <h2>BookHub</h2>
-      </div>
+      <div className="navbar-left">
+        <div className="navbar-brand">
+          <img src={navLogo} alt="BookHub logo" />
+          <h2>BookHub</h2>
+        </div>
 
-      <nav className="nav">
-        <a href="#home">Home</a>
-        <a href="#categories">Categories</a>
-        <a href="#about">About</a>
-      </nav>
+        <nav className="nav">
+          <a href="#home" className="active">Home</a>
+          <a href="#categories">Categories</a>
+          <a href="#about">About</a>
+        </nav>
+      </div>
 
       <div className="navbar-actions">
         <input
           type="text"
           className="search-input"
           placeholder="Search books..."
-          aria-label="Search books"
+          value={searchQuery || ""}
+          onChange={(e) => onSearchChange && onSearchChange(e.target.value)}
         />
         <Button text="Add Book" />
       </div>
