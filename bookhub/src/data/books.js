@@ -3,13 +3,20 @@ import atomicHabitsImg from "../assets/atomic_habits_cover.png";
 import theMartianImg from "../assets/the_martian_cover.png";
 import duneImg from "../assets/dune_cover.png";
 import fiveAmClubImg from "../assets/the_5am_club_cover.png";
+import designPatternsImg from "../assets/design_patterns_cover.png";
 
-export const BOOKS_DATA = [
+export const INITIAL_BOOKS = [
   {
     id: 1,
     title: "Clean Code",
     author: "Robert C. Martin",
     category: "Programming",
+    rating: 4.8,
+    reviews: 124,
+    pages: 464,
+    published: 2008,
+    language: "English",
+    description: "A handbook of agile software craftsmanship focusing on writing clean, readable, and maintainable code.",
     cover: cleanCodeImg,
   },
   {
@@ -17,6 +24,12 @@ export const BOOKS_DATA = [
     title: "Atomic Habits",
     author: "James Clear",
     category: "Self Help",
+    rating: 4.8,
+    reviews: 98,
+    pages: 320,
+    published: 2018,
+    language: "English",
+    description: "An easy and proven way to build good habits and break bad ones through small daily improvements.",
     cover: atomicHabitsImg,
   },
   {
@@ -24,6 +37,12 @@ export const BOOKS_DATA = [
     title: "The Martian",
     author: "Andy Weir",
     category: "Science Fiction",
+    rating: 4.7,
+    reviews: 156,
+    pages: 369,
+    published: 2011,
+    language: "English",
+    description: "An astronaut stranded on Mars uses science, ingenuity, and determination to survive.",
     cover: theMartianImg,
   },
   {
@@ -31,6 +50,12 @@ export const BOOKS_DATA = [
     title: "Dune",
     author: "Frank Herbert",
     category: "Fantasy",
+    rating: 4.6,
+    reviews: 210,
+    pages: 688,
+    published: 1965,
+    language: "English",
+    description: "An epic science-fantasy story set on the desert planet Arrakis involving politics, ecology, and destiny.",
     cover: duneImg,
   },
   {
@@ -38,6 +63,25 @@ export const BOOKS_DATA = [
     title: "The 5 AM Club",
     author: "Robin Sharma",
     category: "Productivity",
+    rating: 4.5,
+    reviews: 87,
+    pages: 336,
+    published: 2018,
+    language: "English",
+    description: "Practical morning routines and mindset habits designed to boost focus, health, and output.",
     cover: fiveAmClubImg,
+  },
+  {
+    id: 6,
+    title: "Design Patterns",
+    author: "Erich Gamma",
+    category: "Programming",
+    rating: 4.7,
+    reviews: 112,
+    pages: 395,
+    published: 1994,
+    language: "English",
+    description: "Foundational object-oriented software design patterns and reusable solutions.",
+    cover: designPatternsImg,
   },
 ];
