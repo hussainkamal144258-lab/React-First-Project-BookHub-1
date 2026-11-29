@@ -2,17 +2,25 @@ import { useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import BookCard from "./components/BookCard";
+import Footer from "./components/Footer";
 import { BOOKS_DATA } from "./data/books";
+import { formatRating } from "./utils/formatRating";
 import heroImg from "./assets/hero-logo.png";
 
 function App() {
   const [books, setBooks] = useState(BOOKS_DATA);
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All Categories");
   const [isAddOpen, setIsAddOpen] = useState(false);
 
   const [title, setTitle] = useState("");
   const [author, setAuthor] = useState("");
   const [category, setCategory] = useState("Programming");
+
+  const categories = [
+    "All Categories",
+    ...new Set(books.map((book) => book.category)),
+  ];
 
   const handleExplore = () => {
     document.getElementById("featured")?.scrollIntoView({ behavior: "smooth" });
@@ -26,7 +34,9 @@ function App() {
       id: Date.now(),
       title: title.trim(),
       author: author.trim(),
-      category: category.trim() || "General",
+      category: category.trim() || "Programming",
+      rating: 4.7,
+      reviews: 12,
       cover: heroImg,
     };
 
@@ -39,11 +49,15 @@ function App() {
 
   const filteredBooks = books.filter((book) => {
     const q = searchQuery.toLowerCase().trim();
-    return (
+    const matchesSearch =
       book.title.toLowerCase().includes(q) ||
       book.author.toLowerCase().includes(q) ||
-      book.category.toLowerCase().includes(q)
-    );
+      book.category.toLowerCase().includes(q);
+    const matchesCategory =
+      selectedCategory === "All Categories" ||
+      book.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
   });
 
   return (
@@ -56,7 +70,7 @@ function App() {
 
       <main className="main-content">
         <Hero
-          subtitle="Welcome to BookHub"
+          badgeText="Welcome to BookHub"
           title="Discover Great Books"
           description="Read. Learn. Grow."
           buttonText="Browse Books"
@@ -65,22 +79,51 @@ function App() {
         />
 
         <section className="featured-section" id="featured">
-          <h2>Featured Books</h2>
+          <div className="featured-header">
+            <div>
+              <h2>Featured Books</h2>
+              <p className="featured-subtitle">
+                Explore our collection of amazing books.
+              </p>
+            </div>
+
+            <select
+              className="category-select"
+              aria-label="Filter books by category"
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+            >
+              {categories.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+          </div>
 
           {filteredBooks.length > 0 ? (
             <div className="books-grid">
-              {filteredBooks.map((book) => (
-                <BookCard
-                  key={book.id}
-                  title={book.title}
-                  author={book.author}
-                  category={book.category}
-                  cover={book.cover}
-                  onViewDetails={() =>
-                    console.log(`Viewing details for ${book.title}`)
-                  }
-                />
-              ))}
+              {filteredBooks.map((book) => {
+                const { score, reviewsLabel } = formatRating(
+                  book.rating,
+                  book.reviews
+                );
+
+                return (
+                  <BookCard
+                    key={book.id}
+                    title={book.title}
+                    author={book.author}
+                    category={book.category}
+                    cover={book.cover}
+                    score={score}
+                    reviewsLabel={reviewsLabel}
+                    onViewDetails={() =>
+                      console.log(`Viewing details for ${book.title}`)
+                    }
+                  />
+                );
+              })}
             </div>
           ) : (
             <p className="no-results">
@@ -118,12 +161,16 @@ function App() {
 
                 <label>
                   Category
-                  <input
-                    type="text"
-                    placeholder="e.g. Programming"
+                  <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                  />
+                  >
+                    <option value="Programming">Programming</option>
+                    <option value="Self Help">Self Help</option>
+                    <option value="Science Fiction">Science Fiction</option>
+                    <option value="Fantasy">Fantasy</option>
+                    <option value="Productivity">Productivity</option>
+                  </select>
                 </label>
 
                 <div className="modal-actions">
@@ -143,6 +190,8 @@ function App() {
           </div>
         )}
       </main>
+
+      <Footer />
     </div>
   );
 }
