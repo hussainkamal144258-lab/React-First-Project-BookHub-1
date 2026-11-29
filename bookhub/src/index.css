@@ -14,8 +14,7 @@ body {
   width: 100%;
   min-height: 100vh;
 }
-
-/* Navbar */
+ 
 .navbar-main {
   width: 100%;
   background-color: #ffffff;
@@ -87,7 +86,7 @@ body {
   border-color: #0066ff;
 }
 
-/* Buttons */
+ 
 .btn-primary {
   background-color: #0066ff;
   color: #ffffff;
@@ -106,15 +105,14 @@ body {
 .btn-full {
   width: 100%;
 }
-
-/* Main Container */
+ 
 .main-content {
   max-width: 1280px;
   margin: 0 auto;
   padding: 2.5rem 2rem;
 }
 
-/* Hero Section */
+ 
 .hero {
   border: 1px solid #e5e7eb;
   border-radius: 8px;
@@ -151,8 +149,7 @@ body {
   max-width: 320px;
   height: auto;
 }
-
-/* Featured Section */
+ 
 .featured-section h2 {
   font-size: 1.75rem;
   font-weight: 800;
@@ -178,7 +175,7 @@ body {
   }
 }
 
-/* Book Cards */
+ 
 .book-card {
   border: 1px solid #e5e7eb;
   border-radius: 8px;
@@ -237,7 +234,7 @@ body {
   padding: 2rem 0;
 }
 
-/* Add Book Modal */
+  
 .modal-backdrop {
   position: fixed;
   inset: 0;
