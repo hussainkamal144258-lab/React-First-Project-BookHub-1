@@ -1,6 +1,6 @@
-function Footer({ text = "© 2026 BookHub. All rights reserved." }) {
+function Footer({ text = "© 2025 BookHub. All rights reserved." }) {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" id="about">
       <p>{text}</p>
     </footer>
   );
