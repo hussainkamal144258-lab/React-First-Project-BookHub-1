@@ -1,4 +1,4 @@
-import Button from "./Button.jsx";
+import Button from "./Button";
 
 function Hero({ subtitle, title, description, buttonText, onExplore, image }) {
   return (
